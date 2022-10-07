@@ -1,0 +1,160 @@
+{
+  "connection": {
+    "neo4j": {
+      "jdbc": "bolt://localhost:7687/",
+      "user": "neo4j",
+      "password": "grand-jungle-karate-stage-miami-4645"
+    }
+  },
+  "log": {
+    "name": "BPI14"
+  },
+  "entity": [
+    {
+      "label": "changeactivity",
+      "id_column": "ID",
+      "event": {
+        "related_entities": [
+          ">servicecomponent",
+          ">configurationitem",
+          ">change"
+        ],
+        "create_from": [
+          {
+            "start_column": "actualstart",
+            "activity": "change : actualstart"
+          },
+          {
+            "start_column": "actualend",
+            "activity": "change : actualend"
+          },
+          {
+            "start_column": "Planned_Start",
+            "activity": "change : Planned_Start"
+          },
+          {
+            "start_column": "Planned_End",
+            "activity": "change : Planned_End"
+          },
+          {
+            "start_column": "Requested_End_Date",
+            "activity": "change : Requested_End_Date"
+          },
+          {
+            "start_column": "change_record_Open_Time",
+            "activity": "change : record_Open_Time"
+          },
+          {
+            "start_column": "change_record_Close_Time",
+            "activity": "change : record_Close_Time"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Incident_Activity",
+      "id_column": "IncidentActivityNumber",
+      "event": {
+        "related_entities": [
+          ">Knowledge_Document",
+          ">Assignment_Group",
+          ">Incident",
+          ">Interaction"
+        ],
+        "create_from": [
+          {
+            "start_column": "DateStamp",
+            "end_column": "DateStamp",
+            "activity": "Incident_Activity : IncidentActivity_Type"
+          }
+        ]
+      }
+    },
+    {
+      "label": "change",
+      "id_column": "ID",
+      "event": {
+        "related_entities": [
+          "< changeactivity : > servicecomponent",
+          "< changeactivity : > configurationitem"
+        ],
+        "create_from": [
+          {
+            "start_column": "Scheduled_Downtime_Start",
+            "activity": "change : Scheduled_Downtime_Start"
+          },
+          {
+            "start_column": "Scheduled_Downtime_End",
+            "activity": "change : Scheduled_Downtime_End"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Assignment_Group",
+      "id_column": "ID"
+    },
+    {
+      "label": "Knowledge_Document",
+      "id_column": "ID"
+    },
+    {
+      "label": "configurationitem",
+      "id_column": "ID"
+    },
+    {
+      "label": "Incident",
+      "id_column": "IncidentID",
+      "event": {
+        "related_entities": [
+          ">servicecomponent",
+          ">configurationitem",
+          ">Knowledge_Document"
+        ],
+        "create_from": [
+          {
+            "start_column": "Open_Time",
+            "activity": "Incident : Open_Time"
+          },
+          {
+            "start_column": "Reopen_Time",
+            "activity": "Incident : Reopen_Time"
+          },
+          {
+            "start_column": "Resolved_Time",
+            "activity": "Incident : Resolved_Time"
+          },
+          {
+            "start_column": "Close_Time",
+            "activity": "Incident : Close_Time"
+          }
+        ]
+      }
+    },
+    {
+      "label": "servicecomponent",
+      "id_column": "ID"
+    },
+    {
+      "label": "Interaction",
+      "id_column": "InteractionID",
+      "event": {
+        "related_entities": [
+          ">servicecomponent",
+          ">configurationitem",
+          ">Knowledge_Document"
+        ],
+        "create_from": [
+          {
+            "start_column": "Open_Time_First_Touch",
+            "activity": "Interaction : Open_Time_First_Touch"
+          },
+          {
+            "start_column": "Close_Time",
+            "activity": "Interaction : Close_Time"
+          }
+        ]
+      }
+    }
+  ]
+}
